@@ -3,3 +3,16 @@
 /.keys
 /logs
 /gems
+
+# Yale additions (2026-12-16)
+# Licensed fonts (Mallory, Yale) must not be published
+/config/fonts/*
+!/config/fonts/.keep
+# Backups and server leftovers
+*.bak*
+/config/jobs.rb.*
+/java_lib-backup
+/workspace_backup
+*.tmp
+# NOTE: config/config.rb is tracked as a placeholder template, so .gitignore
+# cannot protect it. Never copy the real config.rb from a server into this repo.
