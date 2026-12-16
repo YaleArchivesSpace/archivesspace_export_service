@@ -7,30 +7,36 @@ GEM
       gyoku (>= 0.4.0)
       nokogiri
     builder (3.2.4)
-    gyoku (1.3.1)
+    gyoku (1.4.0)
       builder (>= 2.1.2)
+      rexml (~> 3.0)
     httpi (2.5.0)
       rack
       socksify
-    manticore (0.7.1-java)
+    mail (2.7.1)
+      mini_mime (>= 0.1.1)
+    manticore (0.9.1-java)
       openssl_pkcs8_pure
-    nokogiri (1.12.5-java)
+    mini_mime (1.1.2)
+    nokogiri (1.13.8-java)
       racc (~> 1.4)
     nori (2.6.0)
     openssl_pkcs8_pure (0.0.0.2)
-    public_suffix (4.0.6)
-    racc (1.5.2-java)
-    rack (2.2.3)
-    savon (2.12.1)
+    public_suffix (4.0.7)
+    racc (1.6.0-java)
+    rack (2.2.4)
+    rexml (3.2.5)
+    savon (2.13.0)
       akami (~> 1.2)
       builder (>= 2.1.2)
       gyoku (~> 1.2)
-      httpi (~> 2.3)
+      httpi (>= 2.4.5)
+      mail (~> 2.5)
       nokogiri (>= 1.8.1)
       nori (~> 2.4)
       wasabi (~> 3.4)
     socksify (1.7.1)
-    wasabi (3.6.1)
+    wasabi (3.7.0)
       addressable
       httpi (~> 2.0)
       nokogiri (>= 1.4.2)
@@ -43,4 +49,4 @@ DEPENDENCIES
   savon (~> 2.11, >= 2.11.1)
 
 BUNDLED WITH
-   2.2.29
+   2.3.19
