@@ -261,7 +261,14 @@ class ExportEADTask < TaskInterface
   end
 
   def remove_associated_files(id)
-    Dir.glob(path_for_export_file(id, '*')).each do |file|
+    files = Dir.glob(path_for_export_file(id, '*'))
+
+    # PDFs are written outside the git export directory when the PDF hook
+    # uses :no_git => true (workspace/<job>/pdf/), so remove that copy too.
+    pdf_file = File.join(@workspace_directory, 'pdf', "#{id}.pdf")
+    files << pdf_file if File.exist?(pdf_file)
+
+    files.each do |file|
       begin
         @log.info("Removing deleted file: #{file}")
         File.delete(file)
