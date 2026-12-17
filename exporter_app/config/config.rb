@@ -10,5 +10,10 @@
   handle_group: '10079.1/FA',
   handle_base: 'http://archives.yale.edu',
 
-  log_level: 'debug'
+  log_level: 'debug',
+
+  # Optional: folder the public web server serves finding-aid PDFs from.
+  # If set, a resource's PDF is also deleted there when the resource is
+  # unpublished, suppressed, or deleted.
+  # public_pdf_directory: '/path/to/public/pdfs',
 }
