@@ -30,6 +30,10 @@ class ExportEADTask < TaskInterface
     @work_queue = SQLiteWorkQueue.new(File.join(@db_dir, "ead_export.sqlite"))
 
     config = ExporterApp.config
+
+    # Optional: folder the public web server serves PDFs from. If set, PDFs for
+    # removed resources are deleted there too. Leave unset to skip.
+    @public_pdf_directory = config[:public_pdf_directory]
     @as_client = ArchivesSpaceClient.new(config[:aspace_backend_url], config[:aspace_username], config[:aspace_password])
 
     if (@generate_handles = task_params.fetch(:generate_handles, false))
@@ -261,7 +265,21 @@ class ExportEADTask < TaskInterface
   end
 
   def remove_associated_files(id)
-    Dir.glob(path_for_export_file(id, '*')).each do |file|
+    files = Dir.glob(path_for_export_file(id, '*'))
+
+    # PDFs are written outside the git export directory when the PDF hook
+    # uses :no_git => true (workspace/<job>/pdf/), so remove that copy too.
+    pdf_file = File.join(@workspace_directory, 'pdf', "#{id}.pdf")
+    files << pdf_file if File.exist?(pdf_file)
+
+    # Also remove the public web copy, if configured. Only ever a single
+    # <numeric id>.pdf file inside that folder.
+    if @public_pdf_directory && id.to_s =~ /\A\d+\z/
+      public_pdf_file = File.join(@public_pdf_directory, "#{id}.pdf")
+      files << public_pdf_file if File.exist?(public_pdf_file)
+    end
+
+    files.each do |file|
       begin
         @log.info("Removing deleted file: #{file}")
         File.delete(file)
